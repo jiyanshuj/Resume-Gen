@@ -1,541 +1,259 @@
-# 📄 NextStep CV - Resume Generator
+# NextStep CV — Resume Atelier
 
-A modern, full-stack resume generation platform that leverages AI and smart form handling to create professional, ATS-optimized resumes in seconds. Built with React, TypeScript, Python Flask, and modern web technologies.
+A modern resume builder built with React and Vite. It lets users choose from multiple professional resume templates, fill in their details, live-preview the result, and export the final resume as a PDF using the browser print flow.
 
----
-
-## 🎯 Project Overview
-
-**NextStep CV** is an intelligent resume generation platform designed to help users create professional, polished resumes without the complexity of manual formatting. The application intelligently captures user data through an intuitive form, processes it with backend AI services, and generates a beautifully formatted Word document ready for job applications.
-
-### Key Highlights
-✨ **Smart Resume Builder** - Intuitive multi-step form interface
-🤖 **AI-Powered Optimization** - Gemini API integration for resume evaluation
-📄 **Professional Templates** - Modern, clean, ATS-optimized document designs
-🔐 **User Authentication** - Secure login and signup with bcrypt encryption
-💾 **PDF/Word Export** - Download resumes in multiple formats
-🎨 **Modern UI** - Dark mode support, responsive design with Tailwind CSS
-⚡ **Real-time Updates** - Instant form validation and preview
+This project is currently a frontend-only app with local autosave in the browser, no backend service, and no database requirement.
 
 ---
 
-## 🏗️ Project Architecture
+## Overview
 
-### Full-Stack Structure
-```
-Resume Gen/
-├── Frontend (React + TypeScript + Vite)
-│   ├── src/
-│   │   ├── App.tsx              # Main application component
-│   │   ├── main.tsx             # Entry point
-│   │   ├── index.css            # Global styles
-│   │   └── components/
-│   │       ├── Hero.tsx         # Landing page hero section
-│   │       ├── Features.tsx      # Features showcase
-│   │       ├── About.tsx         # About section
-│   │       ├── Contact.tsx       # Contact information
-│   │       ├── LoginSignupPage.tsx # Authentication
-│   │       ├── FileUpload.tsx    # File upload handler
-│   │       ├── ResumeForm.tsx    # Main resume builder form
-│   │       └── style.css
-│   ├── package.json             # Frontend dependencies
-│   ├── vite.config.ts           # Vite configuration
-│   ├── tailwind.config.js        # Tailwind CSS setup
-│   ├── tsconfig.json            # TypeScript configuration
-│   └── eslint.config.js          # ESLint rules
-│
-├── Backend (Python + Flask)
-│   ├── main.py                  # Flask server & resume generation
-│   ├── summary.py               # Resume summary optimization
-│   ├── gemini_eval.py           # Google Gemini API integration
-│   ├── word.py                  # Word document processing
-│   ├── requirements.txt          # Python dependencies
-│   └── runtime.txt              # Python version specification
-│
-└── Configuration Files
-    ├── README.md                # This file
-    ├── TECHNICAL_SPECIFICATIONS.md
-    └── postcss.config.js        # PostCSS configuration
-```
+NextStep CV is designed to make resume writing faster and cleaner. Instead of manually formatting a CV, users can:
+
+- choose a resume template from a gallery of polished layouts
+- fill personal, experience, project, education, skill, and achievement fields
+- see the resume update in real time
+- print or save the final result as a PDF
+- keep progress saved locally in the browser
+
+The interface is intentionally minimal and aesthetic, with motion-based transitions, a hero template selector, and a responsive builder workflow.
 
 ---
 
-## 🎨 Application Screenshots & Features
+## Key Features
 
-> **📸 Note:** To display all images in the README, please capture screenshots of your application and save them to the `images/` folder.
-
-### 1. Landing Page - Hero Section
-The application welcomes users with a modern, animated hero section featuring:
-- Dynamic gradient background
-- Call-to-action buttons
-- Smooth scroll navigation
-- Dark/Light mode toggle
-
-![Resume Gen Home](./images/01-hero-section.png)
-
-### 2. Resume Creation Form - Complete Overview
-The heart of the application is a comprehensive, multi-section resume builder:
-
-**Basic Information Section:**
-- Full Name
-- Email Address
-- LinkedIn Profile URL
-- GitHub Profile URL
-- Professional Summary (textarea with character count)
-
-![Create Resume Form - Part 1](./images/02-resume-form-basic-info.png)
-
-### 3. Resume Form - Projects Section
-Users can add unlimited projects with:
-- Project Title
-- Project Description
-- Technologies Used
-- Project Link/URL
-- Dynamic add/remove functionality
-
-![Projects Section](./images/03-projects-section.png)
-
-### 4. Resume Form - Education Section
-Comprehensive education tracking:
-- Degree Type (B.Tech, M.Tech, 12th, etc.)
-- Institution Name
-- Duration (Start and End Year)
-- Add/Remove education entries
-
-![Education Section](./images/04-education-section.png)
-
-### 5. Resume Form - Work Experience & Certifications Section
-Track professional experience:
-- Company Name
-- Job Title
-- Duration
-- Job Description/Responsibilities
-- Multiple experience entries support
-
-**Certifications:**
-Additional sections for:
-- Certification Title
-- Issuing Organization
-- Date Obtained
-
-![Work Experience & Certifications Section](./images/05-work-experience-certifications.png)
-
-### 6. Resume Form - Skills Section
-Two-tier skill system:
-
-**Technical Skills:**
-- Python
-- React
-- And more...
-
-**Soft Skills:**
-- Communication Skills
-- Leadership
-- Problem Solving
-
-![Skills Section](./images/06-skills-section.png)
-
-### 7. Generated Resume Output Example
-
-**Actual Generated Resume (Jiyanushu Jain):**
-
-![Generated Resume Output](./images/resume.png)
+- 5 resume template styles with live preview
+- Responsive builder form for personal info, experience, projects, skills, and education
+- Auto-save using browser localStorage
+- Clear all data option
+- PDF export via browser print
+- Modern dark premium UI with animated transitions
+- No signup required
+- Works entirely on the frontend
 
 ---
 
-#### **JIYANUSHU JAIN**
-jainjiyanushu@gmail.com | https://www.linkedin.com/in/jiyanushu-jain/ | https://github.com/jiyansuj
+## Tech Stack
 
-##### **PROFESSIONAL SUMMARY**
-Hi, I'm Jiyanushu Jain, a Computer Science student focused on building intelligent, scalable software systems. I specialize in full-stack development, AI/ML integration, and cloud-based architecture, with hands-on experience delivering production-grade applications used at scale. I bring a problem-first mindset, strong fundamentals in data structures, system design, and cloud-ready development, and a constant drive to engineer solutions that are robust, performant, and maintainable. My work spans AI-driven face recognition (CNN), automated content generation (Gemini API), smart career guidance systems, and RESTful API development—serving 50+ users with features like real-time chat, attendance tracking, and ATS-optimized resume generation.
+### Frontend
+- React 19
+- Vite
+- Tailwind CSS
+- Motion (animation library)
+- Three.js (background/visual effects)
 
-##### **PROJECTS**
-- **Project Title:** PaperVista
-  - **Description:** A smart AI-powered question paper generator designed for college examinations. PaperVista generates MST-1, MST-2, and End-Semester question papers in a proper university-style format
-  - **Technologies Used:** React, FastAPI, Python
-  - **Project URL:** https://paper-vista-five.vercel.app/
-
-##### **WORK EXPERIENCE**
-- **Company Name:** Hired Easy
-  - **Job Title:** Software Engineer Intern
-  - **Duration:** Jan 2026 - Present
-  - **Job Description:** Developing a machine learning-powered web application designed to predict diseases like Diabetes, Heart Disease, and Parkinson's
-
-##### **EDUCATION**
-- **Degree:** B.Tech
-  - **Institution Name:** SVIT
-  - **Duration:** 2022-26
-
-- **Degree:** 12th
-  - **Institution Name:** Swami Vivekanand Model School
-  - **Duration:** 2022
-
-##### **TECHNICAL SKILLS**
-- Python
-- React
-
-##### **SOFT SKILLS**
-- Communication skills
-
-##### **CERTIFICATIONS**
-- **Certification Title:** Microsoft Learn Certified
-  - **Issuer:** Microsoft
-  - **Date:** 2024
+### Project structure
+- `src/App.jsx` — app shell and theme switching
+- `src/component/hero.jsx` — landing template selector
+- `src/component/form.jsx` — resume form builder + autosave + PDF export
+- `src/component/ResumeTemplates.jsx` — template rendering for live preview
+- `src/data/templates.js` — template metadata and styles
+- `public/templates/` — resume template image previews
 
 ---
 
-## 🛠️ Technology Stack
-
-### **Frontend**
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| React | 18.2.0 | UI Framework |
-| TypeScript | 5.2.2 | Type Safety |
-| Vite | 5.0.0 | Build Tool & Dev Server |
-| Tailwind CSS | 3.4.1 | Utility-First Styling |
-| Framer Motion | 11.0.3 | Animations |
-| React Router DOM | 6.22.1 | Client-side Routing |
-| React Hook Form | 7.50.0 | Form State Management |
-| Axios | 1.9.0 | HTTP Client |
-| Lucide React | 0.330.0 | Icon Library |
-
-**Styling & UX:**
-- PostCSS & Autoprefixer for advanced CSS
-- Tailwind CSS for responsive design
-- Dark mode support with localStorage
-- Smooth animations with Framer Motion
-- Icon libraries: React Icons, React Feather, FontAwesome
-
-### **Backend**
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| Flask | 2.3.2 | Web Framework |
-| Python | 3.9+ | Programming Language |
-| Flask-CORS | 4.0.1 | Cross-Origin Support |
-| psycopg2 | 2.9.9 | PostgreSQL Driver |
-| bcrypt | 4.1.2 | Password Hashing |
-| python-docx | 1.1.0 | Word Document Generation |
-| Gunicorn | 22.0.0 | Production Server |
-
-**API Integrations:**
-- Google Gemini API for AI-powered resume evaluation
-- PostgreSQL for data persistence
-- RESTful API design
-
-### **Development & DevOps**
-- ESLint for code quality
-- TypeScript for type checking
-- Vite for fast HMR development
-- Gunicorn for production deployment
-- Git for version control
-
----
-
-## 🚀 Installation & Setup
-
-### **Prerequisites**
-- Node.js (v16 or higher)
-- Python (v3.9 or higher)
-- npm or yarn
-- Git
-
-### **Frontend Setup**
+## Current Project Structure
 
 ```bash
-# Navigate to project root
-cd "Resume Gen"
+Resume Gen/
+├── index.html
+├── package.json
+├── vite.config.js
+├── postcss.config.js
+├── tailwind.config.js
+├── README.md
+├── images/
+│   ├── 01-hero-section.png
+│   ├── 02-resume-form-basic-info.png
+│   ├── 03-projects-section.png
+│   ├── 04-education-section.png
+│   ├── 05-work-experience-certifications.png
+│   ├── 06-skills-section.png
+│   └── resume.png
+├── public/
+│   └── templates/
+│       ├── 1st resume.png
+│       ├── 2st resume.png
+│       ├── 3rd resume.png
+│       ├── 4rd resume.png
+│       └── 5th resume.png
+├── src/
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   ├── main.jsx
+│   ├── assets/
+│   └── component/
+│       ├── form.jsx
+│       ├── hero.jsx
+│       └── ResumeTemplates.jsx
+└── src/data/
+    └── templates.js
+```
 
-# Install dependencies
+---
+
+## Template Gallery
+
+The app includes five template styles:
+
+1. Classic
+2. Minimal
+3. Modern
+4. Sidebar
+5. Academic
+
+### Template preview images
+
+![Hero section](./images/01-hero-section.png)
+
+![Resume form](./images/02-resume-form-basic-info.png)
+
+![Projects section](./images/03-projects-section.png)
+
+![Education section](./images/04-education-section.png)
+
+![Experience and certifications section](./images/05-work-experience-certifications.png)
+
+![Skills section](./images/06-skills-section.png)
+
+![Final resume preview](./images/resume.png)
+
+---
+
+## How the App Works
+
+1. User selects a resume theme from the landing section.
+2. User fills in personal and professional information in the builder form.
+3. Experience, projects, education, skills, and achievements can be added dynamically.
+4. The right-side live preview updates instantly.
+5. The user prints the page and saves it as a PDF or uses the browser’s print dialog.
+6. Data is saved automatically in the browser using localStorage.
+
+This approach keeps the app lightweight and easy to use without any server setup.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+- Node.js 18 or newer
+- npm
+
+### Install dependencies
+
+```bash
 npm install
+```
 
-# Start development server
+### Run locally
+
+```bash
 npm run dev
+```
 
-# Build for production
+This will start the Vite development server. Open the local URL shown in the terminal to view the app.
+
+### Production build
+
+```bash
 npm run build
+```
 
-# Run linting
+### Preview production build
+
+```bash
+npm run preview
+```
+
+### Linting
+
+```bash
 npm run lint
 ```
 
-### **Backend Setup**
+---
+
+## Features in the Current Code
+
+The current implementation includes the following behavior:
+
+- template switching with color themes and animated background effects
+- keyboard navigation for template selection
+- form sections for:
+  - full name and title
+  - contact details
+  - summary
+  - experience entries
+  - project entries
+  - education entries
+  - skills and achievements
+- live resume preview on the right panel
+- print-to-PDF functionality with clean A4 print styling
+- autosave to local browser storage
+- clear all data confirmation
+
+---
+
+## Notes
+
+### Browser-only app
+This repository does not currently include:
+- Flask backend
+- PostgreSQL database
+- authentication system
+- Gemini or AI resume evaluation API
+- document generation server
+
+The current app is a frontend resume generator that works entirely in the browser.
+
+### Data persistence
+User entries are stored in `localStorage` under a project key, so the form remains available after refresh in the same browser.
+
+---
+
+## Deployment
+
+This project is easy to deploy as a static frontend app on platforms such as:
+
+- Vercel
+- Netlify
+- GitHub Pages
+
+### Example deployment command
 
 ```bash
-# Navigate to backend directory
-cd backend
-
-# Create virtual environment
-python -m venv venv
-
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Run Flask server
-python main.py
-
-# Or with Gunicorn (production)
-gunicorn -w 4 -b 0.0.0.0:5000 main:app
-```
-
-### **Environment Variables**
-Create a `.env` file in the backend directory:
-
-```env
-FLASK_ENV=development
-DATABASE_URL=postgresql://user:password@localhost:5432/resume_gen
-GEMINI_API_KEY=your_gemini_api_key_here
-SECRET_KEY=your_secret_key_here
-```
-
----
-
-## 📊 Project Analysis
-
-### **Codebase Metrics**
-- **Total Components:** 7 React components
-- **Backend Modules:** 4 Python modules
-- **Lines of Code:** ~1000+ (Frontend), ~500+ (Backend)
-- **Dependencies:** 20+ (Frontend), 6 (Backend)
-
-### **Key Functionalities**
-1. **Form Handling:** React Hook Form for efficient state management
-2. **API Communication:** Axios with async/await for clean code
-3. **Document Generation:** python-docx for programmatic Word creation
-4. **Authentication:** bcrypt encryption for password security
-5. **Real-time Feedback:** Form validation and error messages
-
-### **Performance Optimizations**
-- Code splitting with Vite
-- Lazy loading of components
-- Optimized re-renders with React hooks
-- Efficient database queries
-- Caching strategies for static assets
-
-### **Scalability Considerations**
-- Modular architecture for easy feature addition
-- RESTful API design for extensibility
-- Database indexing for performance
-- Containerization-ready (Docker support possible)
-- Load balancing with Gunicorn
-
----
-
-## 📁 File Structure Explanation
-
-### **Frontend Components**
-
-| Component | Purpose |
-|-----------|---------|
-| `App.tsx` | Main application router and layout |
-| `Hero.tsx` | Landing page welcome section |
-| `Features.tsx` | Feature highlights |
-| `About.tsx` | Company/project information |
-| `Contact.tsx` | Contact information |
-| `LoginSignupPage.tsx` | User authentication |
-| `ResumeForm.tsx` | Main resume builder form |
-| `FileUpload.tsx` | File upload handler |
-
-### **Backend Modules**
-
-| Module | Purpose |
-|--------|---------|
-| `main.py` | Flask app, routes, resume generation |
-| `summary.py` | Resume summary optimization |
-| `gemini_eval.py` | Google Gemini API integration |
-| `word.py` | Word document utilities |
-
-### **Configuration Files**
-
-| File | Purpose |
-|------|---------|
-| `vite.config.ts` | Vite build configuration |
-| `tailwind.config.js` | Tailwind CSS customization |
-| `tsconfig.json` | TypeScript compiler options |
-| `eslint.config.js` | Code quality rules |
-| `postcss.config.js` | PostCSS processing |
-| `package.json` | Frontend dependencies & scripts |
-| `requirements.txt` | Python dependencies |
-
----
-
-## 🔄 How It Works
-
-### **User Journey**
-
-1. **Visit Application**
-   - User lands on NextStep CV homepage
-   - Greeted with hero section and feature overview
-   - Option to login or create new account
-
-2. **Create Account**
-   - Email and password signup
-   - Password encrypted with bcrypt
-   - User profile created in database
-
-3. **Fill Resume Information**
-   - Navigate to "Create Resume" page
-   - Fill multi-step form with:
-     - Basic information (name, email, links)
-     - Professional summary
-     - Education history
-     - Work experience
-     - Projects
-     - Skills (technical & soft)
-     - Certifications
-   - Real-time validation provides feedback
-
-4. **Generate Resume**
-   - Click "Save Resume" button
-   - Backend processes data
-   - AI optimization via Gemini API
-   - Word document generated with modern template
-   - File automatically downloaded
-
-5. **Download & Use**
-   - User receives `.docx` file
-   - Can edit in Microsoft Word if needed
-   - ATS-optimized for job applications
-   - Ready to submit to employers
-
----
-
-## 🧪 Testing & Quality
-
-### **Frontend Testing**
-- ESLint configuration for code quality
-- TypeScript for type safety
-- Vite dev server with HMR for fast iteration
-- Chrome DevTools for debugging
-
-### **Backend Testing**
-- Flask development server with debug mode
-- Python type hints for code clarity
-- Database validation for data integrity
-
-### **Manual Testing Checklist**
-- [ ] Form validation works correctly
-- [ ] File uploads process successfully
-- [ ] Resume generates without errors
-- [ ] Dark/Light mode switching works
-- [ ] Responsive design on mobile/tablet/desktop
-- [ ] API endpoints return correct data
-- [ ] Database operations successful
-- [ ] Authentication flow secure
-
----
-
-## 🐛 Troubleshooting
-
-### **Common Issues**
-
-**Frontend won't start**
-```bash
-# Clear node modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-npm run dev
-```
-
-**Backend connection errors**
-```bash
-# Check Flask server is running
-python main.py
-
-# Check database connection
-# Verify DATABASE_URL in .env
-```
-
-**Resume generation fails**
-- Check Gemini API key is valid
-- Verify all required form fields are filled
-- Check backend logs for specific error
-
-**CORS errors**
-- Ensure flask-cors is installed
-- Check backend URL in frontend axios calls
-
----
-
-## 🚢 Deployment
-
-### **Frontend Deployment (Vercel/Netlify)**
-```bash
-# Build optimized production bundle
 npm run build
-
-# Deploy dist folder to Vercel/Netlify
-vercel deploy
 ```
 
-### **Backend Deployment (Render/Heroku)**
-```bash
-# Ensure Procfile exists with:
-# web: gunicorn -w 4 -b 0.0.0.0:$PORT main:app
-
-# Push to Render/Heroku
-git push heroku main
-```
+Then deploy the generated `dist` folder to your hosting provider.
 
 ---
 
-## 📈 Future Enhancements
+## Customization Ideas
 
-- [ ] Multiple resume template designs
-- [ ] Real-time resume preview
-- [ ] Cover letter generator
-- [ ] Resume scoring system
-- [ ] Social media profile integration
-- [ ] Video introduction feature
-- [ ] Collaborative resume editing
-- [ ] Export to PDF format
-- [ ] Mobile app (React Native)
-- [ ] Job matching algorithm
+- add more resume templates
+- add dark/light theme toggle
+- support custom fonts
+- support JSON import/export for resumes
+- add cover letter generation
+- add downloadable DOCX/PDF export with a backend service
 
 ---
 
-## 📝 License
+## License
 
-This project is licensed under the **MIT License** - see LICENSE file for details.
-
----
-
-## 👥 Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+This project is open for personal and educational use. Add your own licensing terms if you want to distribute it publicly.
 
 ---
 
-## 📞 Support & Contact
+## Contact
 
-For questions, suggestions, or bug reports:
-- **Email:** jainjiyanushu@gmail.com
-- **GitHub:** https://github.com/jiyansuj
-- **LinkedIn:** https://www.linkedin.com/in/jiyanushu-jain/
+If you want to continue improving this project, you can update the design, add new templates, or connect a backend export feature next.
 
----
-
-## ⭐ Acknowledgments
-
-- React and TypeScript communities
-- Tailwind CSS for beautiful styling
-- Flask for robust backend
-- Google Gemini API for AI capabilities
-- All open-source contributors
+**Project:** NextStep CV
+**Built with:** React + Vite + Tailwind CSS
 
 ---
 
-**Made with ❤️ by Jiyanushu Jain**
-
-*Last Updated: January 2026*
+Last updated: October 2026
