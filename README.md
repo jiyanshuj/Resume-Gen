@@ -1,35 +1,39 @@
-# NextStep CV — Resume Atelier
+﻿# NextStep CV — Resume Atelier
 
-A modern resume builder built with React and Vite. It lets users choose from multiple professional resume templates, fill in their details, live-preview the result, and export the final resume as a PDF using the browser print flow.
+A premium React + Vite resume builder for creating polished resumes with a live preview, five presentation styles, browser autosave, and print-to-PDF export.
 
-This project is currently a frontend-only app with local autosave in the browser, no backend service, and no database requirement.
+This project is a frontend-first application: users can build and export resumes entirely in the browser without needing a backend, database, or authentication flow.
 
 ---
 
 ## Overview
 
-NextStep CV is designed to make resume writing faster and cleaner. Instead of manually formatting a CV, users can:
+NextStep CV helps users move from blank page to production-ready resume quickly. The experience includes:
 
-- choose a resume template from a gallery of polished layouts
-- fill personal, experience, project, education, skill, and achievement fields
-- see the resume update in real time
-- print or save the final result as a PDF
-- keep progress saved locally in the browser
+- template selection from a modern landing gallery
+- structured personal, experience, project, education, skill, and achievement sections
+- instant live preview on the right side
+- browser-based PDF export through the print workflow
+- local autosave so draft progress is preserved in the same browser
+- a clean dark premium interface with animated interactions and responsive layout
 
-The interface is intentionally minimal and aesthetic, with motion-based transitions, a hero template selector, and a responsive builder workflow.
+The app is designed to feel lightweight and fast while still giving the user a professional final resume document.
 
 ---
 
 ## Key Features
 
-- 5 resume template styles with live preview
-- Responsive builder form for personal info, experience, projects, skills, and education
+- 5 resume templates: Classic, Minimal, Modern, Sidebar, and Academic
+- Responsive builder form for personal information, experience, projects, education, skills, and achievements
+- Real-time live preview panel
+- Template switching with color themes and animated background treatment
+- Keyboard navigation for selecting templates on the landing page
+- Completion progress indicator for the resume form
 - Auto-save using browser localStorage
-- Clear all data option
-- PDF export via browser print
-- Modern dark premium UI with animated transitions
-- No signup required
-- Works entirely on the frontend
+- Clear-all action with confirmation
+- PDF export via browser print dialog
+- No sign-up required
+- Frontend-only workflow with no backend dependency
 
 ---
 
@@ -39,16 +43,17 @@ The interface is intentionally minimal and aesthetic, with motion-based transiti
 - React 19
 - Vite
 - Tailwind CSS
-- Motion (animation library)
-- Three.js (background/visual effects)
+- Motion animation library
+- Three.js dependency for visual background support
 
 ### Project structure
-- `src/App.jsx` — app shell and theme switching
-- `src/component/hero.jsx` — landing template selector
-- `src/component/form.jsx` — resume form builder + autosave + PDF export
-- `src/component/ResumeTemplates.jsx` — template rendering for live preview
-- `src/data/templates.js` — template metadata and styles
-- `public/templates/` — resume template image previews
+- src/App.jsx — app shell, theme changes, global background, scroll progress, template state
+- src/component/hero.jsx — template carousel / landing section
+- src/component/form.jsx — form builder, data model, autosave, clear all, PDF export
+- src/component/ResumeTemplates.jsx — live resume preview layouts for each template
+- src/data/templates.js — reusable template definitions, theme settings, and preview image metadata
+- public/templates/ — actual resume template preview images
+- images/ — marketing and UI screenshots for documentation and presentation
 
 ---
 
@@ -64,11 +69,10 @@ Resume Gen/
 ├── README.md
 ├── images/
 │   ├── 01-hero-section.png
-│   ├── 02-resume-form-basic-info.png
-│   ├── 03-projects-section.png
-│   ├── 04-education-section.png
-│   ├── 05-work-experience-certifications.png
-│   ├── 06-skills-section.png
+│   ├── 02-resume-templates.png
+│   ├── 03-preview-section.png
+│   ├── 04-form-section.png
+│   ├── 05-Download.png
 │   └── resume.png
 ├── public/
 │   └── templates/
@@ -84,9 +88,9 @@ Resume Gen/
 │   ├── main.jsx
 │   ├── assets/
 │   └── component/
+│       ├── ResumeTemplates.jsx
 │       ├── form.jsx
-│       ├── hero.jsx
-│       └── ResumeTemplates.jsx
+│       └── hero.jsx
 └── src/data/
     └── templates.js
 ```
@@ -95,7 +99,7 @@ Resume Gen/
 
 ## Template Gallery
 
-The app includes five template styles:
+The app includes five different resume presentation styles:
 
 1. Classic
 2. Minimal
@@ -105,17 +109,15 @@ The app includes five template styles:
 
 ### Template preview images
 
-![Hero section](./images/01-hero-section.png)
+![Hero section preview](./images/01-hero-section.png)
 
-![Resume form](./images/02-resume-form-basic-info.png)
+![Template selection preview](./images/02-resume-templates.png)
 
-![Projects section](./images/03-projects-section.png)
+![Live preview section](./images/03-preview-section.png)
 
-![Education section](./images/04-education-section.png)
+![Builder form section](./images/04-form-section.png)
 
-![Experience and certifications section](./images/05-work-experience-certifications.png)
-
-![Skills section](./images/06-skills-section.png)
+![Download / PDF export preview](./images/05-Download.png)
 
 ![Final resume preview](./images/resume.png)
 
@@ -123,14 +125,14 @@ The app includes five template styles:
 
 ## How the App Works
 
-1. User selects a resume theme from the landing section.
-2. User fills in personal and professional information in the builder form.
-3. Experience, projects, education, skills, and achievements can be added dynamically.
-4. The right-side live preview updates instantly.
-5. The user prints the page and saves it as a PDF or uses the browser’s print dialog.
-6. Data is saved automatically in the browser using localStorage.
+1. User selects a resume template from the landing section.
+2. The user fills personal, work, education, project, skill, and achievement details in the form builder.
+3. The resume preview updates instantly on the right panel as entries change.
+4. User can switch templates at any time without losing the draft.
+5. The form is automatically saved in the browser with localStorage.
+6. The user prints the document and saves it as a PDF through the browser print dialog.
 
-This approach keeps the app lightweight and easy to use without any server setup.
+This keeps the project lightweight and easy to run locally without any server setup.
 
 ---
 
@@ -152,7 +154,7 @@ npm install
 npm run dev
 ```
 
-This will start the Vite development server. Open the local URL shown in the terminal to view the app.
+This starts the Vite development server. Open the local URL displayed in the terminal to use the app.
 
 ### Production build
 
@@ -160,7 +162,7 @@ This will start the Vite development server. Open the local URL shown in the ter
 npm run build
 ```
 
-### Preview production build
+### Preview the production build
 
 ```bash
 npm run preview
@@ -174,13 +176,13 @@ npm run lint
 
 ---
 
-## Features in the Current Code
+## Current App Behavior
 
-The current implementation includes the following behavior:
+The current implementation includes:
 
-- template switching with color themes and animated background effects
-- keyboard navigation for template selection
-- form sections for:
+- template switching with animated theme backgrounds
+- carousel-style template selector with left/right keyboard navigation
+- builder sections for:
   - full name and title
   - contact details
   - summary
@@ -188,10 +190,11 @@ The current implementation includes the following behavior:
   - project entries
   - education entries
   - skills and achievements
-- live resume preview on the right panel
-- print-to-PDF functionality with clean A4 print styling
-- autosave to local browser storage
-- clear all data confirmation
+- live resume preview panel
+- PDF export using the browser print workflow
+- autosave to browser storage
+- clear-all reset option
+- responsive layout for desktop and smaller screens
 
 ---
 
@@ -199,60 +202,62 @@ The current implementation includes the following behavior:
 
 ### Browser-only app
 This repository does not currently include:
-- Flask backend
-- PostgreSQL database
-- authentication system
-- Gemini or AI resume evaluation API
+- backend API
+- database layer
+- authentication
+- user accounts
+- AI evaluation service
 - document generation server
 
-The current app is a frontend resume generator that works entirely in the browser.
+The app works entirely on the frontend and stores resumes locally in the browser.
 
 ### Data persistence
-User entries are stored in `localStorage` under a project key, so the form remains available after refresh in the same browser.
+Draft data is stored in localStorage under the project key used by the form logic, so the resume remains available after refresh in the same browser.
 
 ---
 
 ## Deployment
 
-This project is easy to deploy as a static frontend app on platforms such as:
+This project is suitable for static hosting platforms such as:
 
 - Vercel
 - Netlify
 - GitHub Pages
 
-### Example deployment command
+### Example deployment flow
 
 ```bash
 npm run build
 ```
 
-Then deploy the generated `dist` folder to your hosting provider.
+Then publish the generated dist folder to your hosting provider.
 
 ---
 
 ## Customization Ideas
 
 - add more resume templates
-- add dark/light theme toggle
-- support custom fonts
-- support JSON import/export for resumes
+- add dark/light mode toggle
+- add custom font selection
+- support JSON resume import/export
 - add cover letter generation
-- add downloadable DOCX/PDF export with a backend service
+- add premium PDF/DOCX export with a backend service
+- add resume analytics or ATS scoring
 
 ---
 
 ## License
 
-This project is open for personal and educational use. Add your own licensing terms if you want to distribute it publicly.
+This project is intended for personal and educational use. You can add your own license terms if you plan to distribute it publicly.
 
 ---
 
 ## Contact
 
-If you want to continue improving this project, you can update the design, add new templates, or connect a backend export feature next.
+This project is designed to be extended further with new templates, stronger styling, or backend-powered export features.
 
 **Project:** NextStep CV
-**Built with:** React + Vite + Tailwind CSS
+**Built with:** React + Vite + Tailwind CSS + Motion
 
 ---
 
